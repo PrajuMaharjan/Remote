@@ -113,20 +113,39 @@ export default class SansungWSService{
         this.ws=null;
     }
 
-    sendKey(command:SamsungCommand):void{
-        if(!this.ws || this.ws.readyState !== PinnedWebSocket.OPEN){
-            this.events.onError?.("Cannot send key - not connected to TV");
-            return
-        }
+    // Builds and sends one remote control message to the TV
+    // Returns false if the socket isn't open, true if the message was sent.
+    private sendRemoteCommand(command:SamsungCommand,cmd:"Click"|"Press"|"Release"):boolean{
+        if(!this.ws || this.ws.readyState !== PinnedWebSocket.OPEN) return false;
 
         this.ws.send(JSON.stringify({
             method:"ms.remote.control",
             params:{
-                Cmd:"Click",
+                Cmd:cmd,
                 DataOfCmd:command,
                 Option:"false",
                 TypeOfRemote:"SendRemoteKey",
             },
         }));
+        return true;
+    }
+
+    // Sends a tap(single click) of a key to the TV
+    sendKey(command:SamsungCommand):void{
+        if(!this.sendRemoteCommand(command,"Click")){
+            this.events.onError?.("Cannot send key - not connected to TV");
+        }
+    }
+
+    // Starts holding a key down on the TV. The caller must send releaseKey later(handled by useHoldKey())
+    pressKey(command:SamsungCommand):void{
+        if(!this.sendRemoteCommand(command,"Press")){
+            this.events.onError?.("Cannot send key - not connected to TV");
+        }
+    }
+
+    // Sends a key released command to the TV
+    releaseKey(command:SamsungCommand):void{
+        this.sendRemoteCommand(command,"Release");
     }
 }
