@@ -58,6 +58,11 @@ export default function RemoteScreen({ navigation }: RemoteScreenProps) {
                                 onRight={()=>sendKey(SamsungCommands.RIGHT)}
                                 onOk={()=>sendKey(SamsungCommands.OK)}
                                 onOKLongPress={()=>startHold(SamsungCommands.OK,OK_HOLD_MS)}
+                                onUpLongPress={()=>startHold(SamsungCommands.UP,MAX_HOLD_MS)}
+                                onDownLongPress={()=>startHold(SamsungCommands.DOWN,MAX_HOLD_MS)}
+                                onLeftLongPress={()=>startHold(SamsungCommands.LEFT,MAX_HOLD_MS)}
+                                onRightLongPress={()=>startHold(SamsungCommands.RIGHT,MAX_HOLD_MS)}
+                                onLongPressEnd={endHold}
                         />
                     </View>
                 </View>

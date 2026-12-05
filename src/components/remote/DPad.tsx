@@ -1,6 +1,6 @@
 import {View,TouchableOpacity,Text,StyleSheet} from "react-native";
 import {Ionicons} from "@expo/vector-icons";
-import {LONG_PRESS_OK_MS} from "../../constants/remote";
+import {LONG_PRESS_OK_MS,LONG_PRESS_ARROW_MS} from "../../constants/remote";
 
 type DPadProps={
     onUp:()=>void;
@@ -9,6 +9,11 @@ type DPadProps={
     onRight:()=>void;
     onOk:()=>void;
     onOKLongPress:()=>void;
+    onUpLongPress:()=>void;
+    onDownLongPress:()=>void;
+    onLeftLongPress:()=>void;
+    onRightLongPress:()=>void;
+    onLongPressEnd:()=>void;
 };
 
 const WHEEL_SIZE=200;
@@ -17,7 +22,7 @@ const OK_SIZE=68;
 const ARROW_SIZE=24;
 const ARROW_COLOR="#e0dff5";
 
-export default function DPad({onUp,onDown,onLeft,onRight,onOk,onOKLongPress}:DPadProps){
+export default function DPad({onUp,onDown,onLeft,onRight,onOk,onOKLongPress,onUpLongPress,onDownLongPress,onLeftLongPress,onRightLongPress,onLongPressEnd}:DPadProps){
     return(
         <View style={styles.container}>            
 
@@ -26,28 +31,28 @@ export default function DPad({onUp,onDown,onLeft,onRight,onOk,onOKLongPress}:DPa
                 <View style={styles.wheel}>
 
                     {/* Up button */}
-                    <TouchableOpacity style={[styles.segment,styles.segmentUp]} onPress={onUp} activeOpacity={0.7}>
+                    <TouchableOpacity style={[styles.segment,styles.segmentUp]} onPress={onUp} onLongPress={onUpLongPress} onPressOut={onLongPressEnd} delayLongPress={LONG_PRESS_ARROW_MS} activeOpacity={0.7}>
                         <View style={styles.counterRotate}>
                             <Ionicons name="caret-up" size={ARROW_SIZE} color={ARROW_COLOR} />
                         </View>
                     </TouchableOpacity>
 
                     {/* Right button */}
-                    <TouchableOpacity style={[styles.segment,styles.segmentRight]} onPress={onRight} activeOpacity={0.7}>
+                    <TouchableOpacity style={[styles.segment,styles.segmentRight]} onPress={onRight} onLongPress={onRightLongPress} onPressOut={onLongPressEnd} delayLongPress={LONG_PRESS_ARROW_MS} activeOpacity={0.7}>
                         <View style={styles.counterRotate}> 
                             <Ionicons name="caret-forward" size={ARROW_SIZE} color={ARROW_COLOR} />
                         </View>
                     </TouchableOpacity>
 
                     {/* Left button */}
-                    <TouchableOpacity style={[styles.segment,styles.segmentLeft]} onPress={onLeft} activeOpacity={0.7}>
+                    <TouchableOpacity style={[styles.segment,styles.segmentLeft]} onPress={onLeft} onLongPress={onLeftLongPress} onPressOut={onLongPressEnd} delayLongPress={LONG_PRESS_ARROW_MS} activeOpacity={0.7}>
                         <View style={styles.counterRotate}> 
                             <Ionicons name="caret-back" size={ARROW_SIZE} color={ARROW_COLOR} />
                         </View>
                     </TouchableOpacity>
 
                     {/* Down Button */}
-                    <TouchableOpacity style={[styles.segment,styles.segmentDown]} onPress={onDown} activeOpacity={0.7}>
+                    <TouchableOpacity style={[styles.segment,styles.segmentDown]} onPress={onDown} onLongPress={onDownLongPress} onPressOut={onLongPressEnd} delayLongPress={LONG_PRESS_ARROW_MS} activeOpacity={0.7}>
                         <View style={styles.counterRotate}> 
                             <Ionicons name="caret-down" size={ARROW_SIZE} color={ARROW_COLOR} />
                         </View>
